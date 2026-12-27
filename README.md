@@ -2,51 +2,31 @@
 
 # ShopToReel
 
-**Turn shop product links into Instagram posts and reels, planned by AI and made on your own GPU.**
+**Turn shop product links into Instagram posts and reels.**
 
-Paste a product. The AI works out what it is and how it should be shown: skincare being applied, jewellery being
-worn, decor placed in the right room. Then it writes the prompts, makes the images and video clips, checks them, adds
-price tags, and can post or schedule them on your Instagram.
+Paste a product. The AI works out how it should be shown, plans the scene, makes the images and video,<br>
+adds price tags, and can post it to your Instagram.
 
-![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows)
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-local%20app-009688?logo=fastapi&logoColor=white)
-![Modal](https://img.shields.io/badge/GPU-Modal-7FEE64)
-![Models](https://img.shields.io/badge/models-open%20weights-orange)
-![License](https://img.shields.io/badge/license-MIT-green)
+![Windows: 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=flat-square)
+![Python: 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![GPU: Modal](https://img.shields.io/badge/GPU-Modal-7FEE64?style=flat-square)
+![models: open weights](https://img.shields.io/badge/models-open%20weights-orange?style=flat-square)
+![license: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
 
-<img src="docs/demo/post-living-room.jpg" width="260" alt="Living room post">&nbsp;
-<img src="docs/demo/reel-jhumka.gif" width="185" alt="Jhumka reel">&nbsp;
-<img src="docs/demo/post-bedroom.jpg" width="260" alt="Bedroom post">
+[Get started](#get-started) · [Demo](#demo) · [How it works](#how-it-works) · [Project page](https://ankushrozra.github.io/projects/auto-insta/)
 
 </div>
 
-[![ShopToReel plans a post, makes it, fixes a tag and plays a reel](docs/media/demo.webp)](https://ankushrozra.github.io/projects/auto-insta/)
+## What ShopToReel does
 
-[Watch the full film and clips on the project page](https://ankushrozra.github.io/projects/auto-insta/) · [Download the film (MP4)](docs/media/demo.mp4)
+Small sellers and affiliate pages need a steady flow of good product photos and videos, and fixed templates look the same
+every time. ShopToReel looks at the product first: skincare is applied, jewellery is worn, and decor goes in the right
+room. It then writes the scene or shot list, which you can edit, and makes the finished post or reel.
 
-<sub>The recordings show the app under its earlier name, Auto Insta. The film uses a copy of the app that replays saved results, so waits are shorter than in real use. The plan and the
-living room post come from two separate runs.</sub>
+It is a local app, so each person runs their own copy with their own [Modal](https://modal.com) (cloud GPU) and Instagram
+accounts. There is no subscription. A post option costs about ₹2 to 5 of Modal credit and a two-shot reel about ₹15 to 25.
 
----
-
-## Contents
-
-- [What it does](#what-it-does)
-- [Demo results](#demo-results)
-- [Screenshots](#screenshots)
-- [Install](#install)
-- [First run: setup wizard](#first-run-setup-wizard)
-- [How to use it](#how-to-use-it)
-- [Models and costs](#models-and-costs)
-- [How it works](#how-it-works)
-- [Instagram](#instagram)
-- [Project layout](#project-layout)
-- [Troubleshooting](#troubleshooting)
-- [Contributing](#contributing)
-- [License and disclaimer](#license-and-disclaimer)
-
-## What it does
+## Features
 
 | | |
 |---|---|
@@ -59,14 +39,71 @@ living room post come from two separate runs.</sub>
 | 📅 **Post or schedule** | An Instagram-style gallery: pick an option, move tags, edit the caption, download, **Post now** or **Schedule**. |
 | ⚙️ **Your own GPU, your own models** | Everything runs on **your Modal account** with open-weight models. A **Models** page shows what's installed, the cost per job on each GPU, your storage and your monthly bill, and lets you install, remove or switch models and GPUs. |
 
-Each person runs their own copy on their own PC, with their own Modal and Instagram accounts. There is no server to
-sign up to and no subscription.
+## Get started
 
-## Demo results
+### Requirements
+
+| | |
+|---|---|
+| **Windows 10 or 11** | The app is a local web app; the installer and launcher are PowerShell. |
+| **Python 3.12** | The installer offers to install it with `winget`. |
+| **FFmpeg** | Edits the reels. The installer offers to install it with `winget`. |
+| **Microsoft Edge** | Draws the text overlays (comes with Windows). |
+| **A [Modal](https://modal.com) account** | Free to create. The Starter plan includes **$30 of GPU credit every month**, which covers a lot of posts and reels. |
+| **Instagram** *(optional)* | A Business or Creator account, to post from the app. Without it you can still download everything. |
+
+No local GPU is needed: all AI work runs on Modal.
+
+### Install
+
+1. Get the code:
+
+   ```powershell
+   git clone https://github.com/AnkushRozra/ShopToReel.git
+   cd ShopToReel
+   ```
+
+   (or **Code → Download ZIP** on GitHub and unzip it, for example to `C:\ShopToReel`).
+
+2. Run the installer from that folder:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\install.ps1
+   ```
+
+   It checks for Python 3.12, FFmpeg and Edge (and offers to install what's missing), creates the app's own Python
+   environment, installs the packages and puts a **ShopToReel** shortcut on your desktop.
+
+3. Start **ShopToReel** from the desktop shortcut (or run `.\start.ps1`). It opens at <http://127.0.0.1:8000>.
+
+Keep the window open while you use the app, and while anything is scheduled.
+
+### First run: setup wizard
+
+The wizard opens by itself the first time (you can reopen it later from **Setup → Run setup wizard**).
+
+| Step | What happens |
+|---|---|
+| **1. Welcome** | What the app does and what it costs. |
+| **2. Modal account** | At [modal.com](https://modal.com) go to **Settings → API tokens → New token** and paste the token ID and secret. **Test** shows your workspace name. (If this PC already has a Modal CLI login, that is used and this step is optional.) |
+| **3. GPU & models** | **Deploy** puts the ShopToReel GPU app on your Modal account (1–3 min). **Install** downloads the default models into your Modal storage once: about 80 GB, 15–25 min, a few cents. It keeps going even if you close the app. |
+| **4. Instagram** *(optional)* | Connect your account (see [Instagram](#instagram)), or skip and download files instead. |
+| **5. Brand** | Page name for the pill, badge letter, colours and hashtags used on posts and captions. |
+
+## Demo
+
+[![ShopToReel plans a post, makes it, fixes a tag and plays a reel](docs/media/demo.webp)](https://ankushrozra.github.io/projects/auto-insta/)
+
+[Watch the full film and clips on the project page](https://ankushrozra.github.io/projects/auto-insta/) · [Download the film (MP4)](docs/media/demo.mp4)
+
+<sub>The recordings show the app under its earlier name, Auto Insta. The film uses a copy of the app that replays saved results, so waits are shorter than in real use. The plan and the
+living room post come from two separate runs.</sub>
+
+### Results
 
 All made by the app with the default models; nothing was edited by hand.
 
-### Posts: product photos in, styled post out
+#### Posts: product photos in, styled post out
 
 <table>
 <tr>
@@ -86,7 +123,7 @@ the sideboard, and pointed each price tag at the right product.
 </tr>
 </table>
 
-### Reels
+#### Reels
 
 <table>
 <tr>
@@ -99,7 +136,7 @@ the sideboard, and pointed each price tag at the right product.
 <sub>The GIFs are shrunk to keep the repository small; the real reels are 1080×1920 MP4. The pill/badge on the posts
 is just the branding set on the Setup page; change it to your own page name.</sub>
 
-## Screenshots
+### Screenshots
 
 <details open>
 <summary><b>Plan with AI: post</b>: the scene, where each product goes and its tag name, all editable</summary>
@@ -149,56 +186,32 @@ is just the branding set on the Setup page; change it to your own page name.</su
 <img src="docs/screenshots/setup.png" width="820">
 </details>
 
-## Install
+## How it works
 
-### What you need
+```
+product page ──► name, price, photos ──► AI brain: analysis (category, use, size, who / where)
+                                                         │
+                                                         ▼
+                        AI brain: plan (scene or shots, person, placements) + prompts ──► you review / edit
+                                                         │
+          ┌──────────────────────────────────────────────┴───────────────────────────────┐
+          ▼                                                                              ▼
+ POST:  Qwen-Image Edit (products into the scene)                     REEL:  Qwen-Image Edit opening frames
+        ──► AI check (redo once if bad)                                      ──► AI check (redo once if bad)
+        ──► AI locates each product ──► HTML price tags + arrows             ──► Wan 2.2 clips (same room / person)
+        ──► post.jpg + caption                                               ──► FFmpeg edit + hook + price card
+                                                                             ──► reel.mp4 + caption
+          └──────────────────────────────────────────────┬───────────────────────────────┘
+                                                         ▼
+                 Post / schedule: temporary public link on Modal ──► Instagram API ──► link deleted
+```
 
-| | |
-|---|---|
-| **Windows 10 or 11** | The app is a local web app; the installer and launcher are PowerShell. |
-| **Python 3.12** | The installer offers to install it with `winget`. |
-| **FFmpeg** | Edits the reels. The installer offers to install it with `winget`. |
-| **Microsoft Edge** | Draws the text overlays (comes with Windows). |
-| **A [Modal](https://modal.com) account** | Free to create. The Starter plan includes **$30 of GPU credit every month**, which covers a lot of posts and reels. |
-| **Instagram** *(optional)* | A Business or Creator account, to post from the app. Without it you can still download everything. |
-
-No local GPU is needed: all AI work runs on Modal.
-
-### Steps
-
-1. Get the code:
-
-   ```powershell
-   git clone https://github.com/AnkushRozra/ShopToReel.git
-   cd ShopToReel
-   ```
-
-   (or **Code → Download ZIP** on GitHub and unzip it, for example to `C:\ShopToReel`).
-
-2. Run the installer from that folder:
-
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\install.ps1
-   ```
-
-   It checks for Python 3.12, FFmpeg and Edge (and offers to install what's missing), creates the app's own Python
-   environment, installs the packages and puts an **ShopToReel** shortcut on your desktop.
-
-3. Start **ShopToReel** from the desktop shortcut (or run `.\start.ps1`). It opens at <http://127.0.0.1:8000>.
-
-Keep the window open while you use the app, and while anything is scheduled.
-
-## First run: setup wizard
-
-The wizard opens by itself the first time (you can reopen it later from **Setup → Run setup wizard**).
-
-| Step | What happens |
-|---|---|
-| **1. Welcome** | What the app does and what it costs. |
-| **2. Modal account** | At [modal.com](https://modal.com) go to **Settings → API tokens → New token** and paste the token ID and secret. **Test** shows your workspace name. (If this PC already has a Modal CLI login, that is used and this step is optional.) |
-| **3. GPU & models** | **Deploy** puts the ShopToReel GPU app on your Modal account (1–3 min). **Install** downloads the default models into your Modal storage once: about 80 GB, 15–25 min, a few cents. It keeps going even if you close the app. |
-| **4. Instagram** *(optional)* | Connect your account (see [Instagram](#instagram)), or skip and download files instead. |
-| **5. Brand** | Page name for the pill, badge letter, colours and hashtags used on posts and captions. |
+- Text (titles, tags, prices) is never drawn by the AI. It's rendered by the browser from HTML templates, so it's
+  always sharp and spelled right.
+- The planner gives every product a fixed slot, so tags can't get swapped between products. An extra close-up check
+  of the image edges catches watermarks or seller IDs copied from product photos.
+- On Modal, ComfyUI runs the image and video workflows and vLLM serves the vision model. Models live in a Modal Volume,
+  so installing a new model from the catalog needs no redeploy.
 
 ## How to use it
 
@@ -277,33 +290,6 @@ The AI brain's GPU sleeps when idle, so the first plan of a session takes 2–3 
 a minute. Opening a post or reel form starts it in the background. If you prefer, the brain can use **Google Gemini**
 instead (Setup → AI brain; needs a free API key, and product photos then go to Google).
 
-## How it works
-
-```
-product page ──► name, price, photos ──► AI brain: analysis (category, use, size, who / where)
-                                                         │
-                                                         ▼
-                        AI brain: plan (scene or shots, person, placements) + prompts ──► you review / edit
-                                                         │
-          ┌──────────────────────────────────────────────┴───────────────────────────────┐
-          ▼                                                                              ▼
- POST:  Qwen-Image Edit (products into the scene)                     REEL:  Qwen-Image Edit opening frames
-        ──► AI check (redo once if bad)                                      ──► AI check (redo once if bad)
-        ──► AI locates each product ──► HTML price tags + arrows             ──► Wan 2.2 clips (same room / person)
-        ──► post.jpg + caption                                               ──► FFmpeg edit + hook + price card
-                                                                             ──► reel.mp4 + caption
-          └──────────────────────────────────────────────┬───────────────────────────────┘
-                                                         ▼
-                 Post / schedule: temporary public link on Modal ──► Instagram API ──► link deleted
-```
-
-- Text (titles, tags, prices) is never drawn by the AI. It's rendered by the browser from HTML templates, so it's
-  always sharp and spelled right.
-- The planner gives every product a fixed slot, so tags can't get swapped between products. An extra close-up check
-  of the image edges catches watermarks or seller IDs copied from product photos.
-- On Modal, ComfyUI runs the image and video workflows and vLLM serves the vision model. Models live in a Modal Volume,
-  so installing a new model from the catalog needs no redeploy.
-
 ## Instagram
 
 Instagram's API needs a **Business or Creator** account and a small Meta app of your own. You are its admin, so Meta
@@ -380,7 +366,7 @@ Issues and pull requests are welcome. Good places to start:
 
 Please don't commit anything from `data/` (your database holds tokens).
 
-## License and disclaimer
+## License
 
 [MIT](LICENSE).
 
