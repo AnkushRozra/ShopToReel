@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Send to ShopToReel</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+  body { display: block; padding: 22px; }
+  .cap img { width: 100%; max-height: 360px; object-fit: contain; background: #f6f6f6; border-radius: 12px; }
+</style>
+</head>
+<body>
+<div class="card cap">
+  <h2 id="h">Saving product…</h2>
+  <img id="img" hidden>
+  <p id="name"></p>
+  <p id="msg" class="hint"></p>
+  <div class="actions"><a class="btn primary" href="/#products" target="autoinsta-main">Open Products</a><button onclick="window.close()">Close</button></div>
+</div>
+<script>
+// Opened by the "Send to ShopToReel" bookmark with the product read from the page the user has open.
+const q = new URLSearchParams(location.search);
+let images = [];
+try { images = JSON.parse(q.get("images") || "[]"); } catch {}
+const body = { url: q.get("url") || "", name: q.get("name") || "", price: q.get("price") || "", images, key: q.get("key") || "" };
+document.getElementById("name").textContent = body.name + (body.price ? "  ·  ₹" + body.price : "");
+if (images[0]) { const i = document.getElementById("img"); i.src = images[0]; i.hidden = false; }
+if (!body.name || !images.length) {
+  document.getElementById("h").textContent = "No product found on that page";
+  document.getElementById("msg").textContent = "Open a single product's page (not a search or list page) and click the bookmark again.";
+} else {
+  fetch("/api/products/capture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+    .then(async r => {
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.detail || r.statusText);
+      document.getElementById("h").textContent = "Saved ✓";
+      try { new BroadcastChannel("autoinsta").postMessage({ type: "product", id: j.id, name: j.short_name || j.name }); } catch {}
+      document.getElementById("msg").textContent = `${j.images.length} photo(s) downloaded. It's now on the Products page.`;
+      setTimeout(() => window.close(), 2500);
+    })
+    .catch(e => { document.getElementById("h").textContent = "Could not save"; document.getElementById("msg").textContent = e.message; });
+}
+</script>
+</body>
+</html>

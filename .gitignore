@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Your data: database (holds Modal / Instagram tokens and keys), media, browser profile
+data/
+*.db
+*.sqlite
+
+# Local secrets and editor / tool settings
+.env
+.env.*
+.claude/settings.local.json
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store

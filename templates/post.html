@@ -1,0 +1,104 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Post overlay: the AI scene as background, then the brand pill, title ribbon, price tags and arrows from window.DATA.
+     Rendered to an image by a headless browser. Text is never AI-generated. -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Poppins:wght@600;700;800&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; }
+  #post { position: relative; overflow: hidden; font-family: 'Poppins', sans-serif; }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); top: 24px; display: flex; align-items: center; gap: 12px;
+          background: linear-gradient(90deg, var(--c1), var(--c2)); color: #fff; padding: 10px 30px 10px 12px; border-radius: 40px;
+          box-shadow: 0 6px 18px rgba(60, 10, 40, .35); white-space: nowrap; }
+  .pill .badge { width: 46px; height: 46px; border-radius: 12px; background: #fff; color: var(--c1); font-weight: 800;
+                 font-size: 30px; display: grid; place-items: center; }
+  .pill .t { font-weight: 700; font-size: 34px; letter-spacing: .3px; font-style: italic; }
+  .ribbon { position: absolute; left: 50%; transform: translateX(-50%); top: 92px; white-space: nowrap;
+            font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 48px; color: #3b2314;
+            background: #fbf1e3; padding: 4px 40px 10px; border-radius: 12px; box-shadow: 0 8px 22px rgba(70, 40, 10, .28); }
+  .spark { position: absolute; color: #fff7e6; font-size: 26px; text-shadow: 0 1px 6px rgba(0,0,0,.35); }
+  .tag { position: absolute; transform: translate(-50%, -50%); background: rgba(255, 249, 240, .95); border-radius: 16px;
+         padding: 7px 16px 8px; text-align: center; box-shadow: 0 6px 16px rgba(50, 25, 5, .35);
+         width: max-content; max-width: 230px; }
+  .tag .n { font-weight: 600; font-size: 17px; line-height: 1.2; color: #3b2314; white-space: pre-line; }
+  .tag .p { font-weight: 800; font-size: 27px; line-height: 1.1; margin-top: 3px;
+            background: #4a2a14; color: #fff6ea; border-radius: 12px; padding: 2px 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<div id="post">
+  <img id="bg">
+  <svg id="arrows"><defs>
+    <marker id="head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#fff"/></marker>
+    <filter id="sh"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#000" flood-opacity=".45"/></filter>
+  </defs></svg>
+  <div class="pill" id="pill"><div class="badge" id="badge"></div><div class="t" id="pilltext"></div></div>
+  <div class="ribbon" id="title"></div>
+</div>
+<script>
+const D = window.DATA;
+const post = document.getElementById("post"), svg = document.getElementById("arrows");
+post.style.width = D.w + "px"; post.style.height = D.h + "px";
+post.style.setProperty("--c1", D.color1 || "#8a1b6a"); post.style.setProperty("--c2", D.color2 || "#5b0f4a");
+document.getElementById("title").textContent = D.title;
+document.getElementById("pilltext").textContent = D.pill;
+document.getElementById("badge").textContent = D.badge;
+if (!D.pill) document.getElementById("pill").style.display = "none";
+if (!D.badge) document.getElementById("badge").style.display = "none";
+
+for (const p of D.products) {
+  const t = document.createElement("div");
+  t.className = "tag";
+  t.style.left = p.tag[0] + "px"; t.style.top = p.tag[1] + "px";
+  t.innerHTML = `<div class="n"></div><div class="p"></div>`;
+  t.querySelector(".n").textContent = p.name;
+  t.querySelector(".p").textContent = p.price;
+  if (!p.price) t.querySelector(".p").style.display = "none";
+  post.appendChild(t);
+}
+
+function sparkles() {
+  const r = document.getElementById("title").getBoundingClientRect(), o = post.getBoundingClientRect();
+  for (const [x, y] of [[r.left - o.left - 34, r.top - o.top + 10], [r.right - o.left + 10, r.top - o.top + 6]]) {
+    const s = document.createElement("div"); s.className = "spark"; s.textContent = "✦";
+    s.style.left = x + "px"; s.style.top = y + "px"; post.appendChild(s);
+  }
+}
+
+function arrows() {
+  const tags = [...document.querySelectorAll(".tag")], o = post.getBoundingClientRect();
+  D.products.forEach((p, i) => {
+    if (!p.to) return;
+    const r = tags[i].getBoundingClientRect();
+    const cx = r.left - o.left + r.width / 2, cy = r.top - o.top + r.height / 2;
+    const dx = p.to[0] - cx, dy = p.to[1] - cy;
+    const k = Math.min((r.width / 2 + 6) / Math.abs(dx || 1e-6), (r.height / 2 + 6) / Math.abs(dy || 1e-6));
+    const sx = cx + dx * k, sy = cy + dy * k;
+    const len = Math.hypot(p.to[0] - sx, p.to[1] - sy) || 1;
+    if (len < 18) return;
+    const mx = (sx + p.to[0]) / 2, my = (sy + p.to[1]) / 2;
+    const qx = mx + (-(p.to[1] - sy) / len) * p.bend, qy = my + ((p.to[0] - sx) / len) * p.bend;
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", `M${sx},${sy} Q${qx},${qy} ${p.to[0]},${p.to[1]}`);
+    path.setAttribute("fill", "none"); path.setAttribute("stroke", "#fff"); path.setAttribute("stroke-width", "4");
+    path.setAttribute("stroke-linecap", "round"); path.setAttribute("marker-end", "url(#head)"); path.setAttribute("filter", "url(#sh)");
+    svg.appendChild(path);
+  });
+}
+
+const bg = document.getElementById("bg");
+const loaded = new Promise(res => { bg.onload = res; bg.onerror = res; });
+bg.src = D.background;
+Promise.all([loaded, document.fonts.ready]).then(() => requestAnimationFrame(() => {
+  sparkles(); arrows();
+  // the app reads the tag boxes to check nothing overlaps
+  window.TAGS = [...document.querySelectorAll(".tag")].map(t => { const r = t.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; });
+  window.RENDERED = true;
+}));
+</script>
+</body>
+</html>

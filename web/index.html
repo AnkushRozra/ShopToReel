@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopToReel · Posts & Reels</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<aside class="nav">
+  <div class="logo"><span class="logo-mark">◎</span> Auto&nbsp;Insta</div>
+  <a href="#posts" data-page="posts"><span>▦</span> Posts</a>
+  <a href="#reels" data-page="reels"><span>▶</span> Reels</a>
+  <a href="#products" data-page="products"><span>🛍</span> Products <em class="count" id="navProdCount"></em></a>
+  <a href="#gallery" data-page="gallery"><span>◫</span> Gallery</a>
+  <a href="#models" data-page="models"><span>◈</span> Models</a>
+  <a href="#setup" data-page="setup"><span>⚙</span> Setup</a>
+  <div class="nav-foot" id="navFoot"></div>
+</aside>
+
+<main>
+  <!-- ============ POSTS ============ -->
+  <section id="page-posts" class="page">
+    <header class="page-head head-row">
+      <div><h1>Posts</h1><p>Styled 4:5 posts with price tags, made from your products.</p></div>
+      <button class="primary" id="postNew">+ New post</button>
+    </header>
+
+    <div class="newbox" id="postForm" hidden>
+    <div class="card">
+      <h2><b>1</b> Pick 1–6 products <a class="side-link" href="#products">Add products →</a></h2>
+      <div class="pgrid" id="postProducts"></div>
+    </div>
+
+    <div class="card">
+      <h2><b>2</b> Style</h2>
+      <p class="hint ai-line" data-models></p>
+      <div class="row">
+        <label>Scene<select id="postTheme"></select></label>
+        <label>Look<select id="postLook"><option value="real" selected>Real: phone photo</option><option value="studio">Polished: styled shoot</option></select></label>
+        <label>Title <small>(blank = automatic)</small><input id="postTitle" placeholder="e.g. Living Room Decor"></label>
+        <label>Options to generate<select id="postCands"><option>1</option><option selected>2</option><option>3</option></select></label>
+      </div>
+      <label>Extra style notes <small>(optional)</small><input id="postNotes" placeholder="e.g. Diwali evening, fairy lights, marigold accents"></label>
+      <div class="actions"><button class="primary" id="postPlan">Plan with AI →</button><button id="postGo">Create without review</button><button data-cancel="postForm">Cancel</button><span class="hint" id="postCost"></span></div>
+    </div>
+    <div class="card planbox" id="postPlanBox" hidden></div>
+    </div>
+
+    <div class="ggrid list" id="postList"></div>
+  </section>
+
+  <!-- ============ REELS ============ -->
+  <section id="page-reels" class="page">
+    <header class="page-head head-row">
+      <div><h1>Reels</h1><p>9:16 reels of one product: unboxing, placing, using, wearing or showcase.</p></div>
+      <button class="primary" id="reelNew">+ New reel</button>
+    </header>
+
+    <div class="newbox" id="reelForm" hidden>
+    <div class="card">
+      <h2><b>1</b> Pick one product <a class="side-link" href="#products">Add products →</a></h2>
+      <div class="pgrid" id="reelProducts"></div>
+    </div>
+
+    <div class="card">
+      <h2><b>2</b> Reel</h2>
+      <div class="types" id="reelTypes"></div>
+      <p class="hint ai-line" data-models></p>
+      <div class="row">
+        <label>Setting <small>(where it happens, optional)</small><input id="reelSetting"></label>
+        <label>Notes for the AI <small>(optional)</small><input id="reelNotes" placeholder="e.g. show it at a Diwali puja, or use a man"></label>
+      </div>
+      <div class="row">
+        <label>Resolution<select id="reelRes"><option value="720" selected>720p → 1080p (best)</option><option value="480">480p → 1080p (cheaper, faster)</option></select></label>
+        <label>Look<select id="reelLook"><option value="real" selected>Real: shot on a phone in a real home</option><option value="studio">Polished: smooth studio ad</option></select></label>
+        <label>Quality<select id="reelQuality"><option value="standard" selected>Standard (4 steps)</option><option value="high">High: 8 steps, AI upscale, smoother motion</option></select></label>
+      </div>
+      <div class="row">
+        <label>Opening text <small>(first 3 s, optional)</small><input id="reelHook" placeholder="e.g. The diya holder your mandir needs ✨"></label>
+        <label>Line under the price <small>(optional)</small><input id="reelSub" placeholder="e.g. Link in bio"></label>
+      </div>
+      <div class="actions"><button class="primary" id="reelPlan">Plan with AI →</button><button id="reelGo">Create without review</button><button data-cancel="reelForm">Cancel</button><span class="hint" id="reelCost"></span></div>
+    </div>
+    <div class="card planbox" id="reelPlanBox" hidden></div>
+    </div>
+
+    <div class="ggrid list reels" id="reelList"></div>
+  </section>
+
+  <!-- ============ PRODUCTS ============ -->
+  <section id="page-products" class="page">
+    <header class="page-head head-row">
+      <div><h1>Products</h1><p>Everything you saved from shops. Posts and reels are made from these.</p></div>
+    </header>
+
+    <div class="card">
+      <h2>Send to ShopToReel <small>browser button</small></h2>
+      <div class="bm-steps">
+        <div><b>1</b> Drag this button to your bookmarks bar (press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> if the bar is hidden):</div>
+        <div class="bm-wrap" data-bookmark-btn></div>
+        <div><b>2</b> Open any product page (Meesho, Amazon, Flipkart…) and click <strong>Send to ShopToReel</strong> on the bar.</div>
+        <div><b>3</b> A small window confirms it, and the product shows up below right away.</div>
+      </div>
+      <p class="hint">Keep this app running while you use it. Shops like Meesho block apps from reading their pages directly; the button reads the page you already have open.</p>
+    </div>
+
+    <div class="card">
+      <h2>Other ways to add</h2>
+      <div class="add">
+        <textarea id="linkBox" rows="2" placeholder="Paste product links, one per line (works for shops that allow it)"></textarea>
+        <button id="addLinks">Add links</button>
+      </div>
+      <div id="linkResults" class="linkresults"></div>
+      <details class="sub">
+        <summary>Add a product by hand</summary>
+        <form id="manualForm" class="row">
+          <label>Name<input name="name" required></label>
+          <label>Price (₹)<input name="price" inputmode="decimal"></label>
+          <label>Link<input name="url"></label>
+          <label>Photo<input name="photo" type="file" accept="image/*" required></label>
+          <button>Add</button>
+        </form>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>Your products <small id="prodCount"></small></h2>
+      <div class="selbar" id="libBar" hidden>
+        <span id="libSelCount"></span>
+        <button class="primary" id="libPost">Create post with these</button>
+        <button id="libReel">Make a reel</button>
+        <button id="libClear">Clear</button>
+      </div>
+      <p class="hint">Click products to select them. Edit the tag name (<code>\n</code> = new line), price or which photo to use right on the card.</p>
+      <div class="pgrid" id="libProducts"></div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section id="page-gallery" class="page">
+    <div class="profile">
+      <div class="avatar" id="gAvatar">◎</div>
+      <div>
+        <div class="uname" id="gName">Local gallery</div>
+        <div class="stats" id="gStats"></div>
+        <div class="hint" id="gSub"></div>
+      </div>
+    </div>
+    <div class="tabs" id="gTabs">
+      <button data-f="all" class="on">All</button><button data-f="post">Posts</button><button data-f="reel">Reels</button>
+      <button data-f="scheduled">Scheduled</button><button data-f="posted">Posted</button>
+    </div>
+    <div class="ggrid" id="gGrid"></div>
+  </section>
+
+  <!-- ============ MODELS ============ -->
+  <section id="page-models" class="page">
+    <header class="page-head head-row">
+      <div><h1>Models</h1><p>Which AI model does each job, what is installed on your Modal account, and what it costs.</p></div>
+      <button id="modelsRefresh">Refresh</button>
+    </header>
+    <div class="banner bad" id="modelsError" hidden></div>
+    <div class="card" id="modelsPlan"></div>
+    <div id="modelsRoles"></div>
+    <div class="card"><h2>Built-in add-ons</h2><div id="modelsAddons" class="kv"></div></div>
+  </section>
+
+  <!-- ============ SETUP ============ -->
+  <section id="page-setup" class="page">
+    <header class="page-head"><h1>Setup</h1><p>Connections, credits and branding.</p></header>
+    <div class="banner" id="setupBanner" hidden></div>
+
+    <div class="card">
+      <h2>Modal (GPU) <button class="link-btn" id="openWizard">Run setup wizard</button></h2>
+      <div id="modalStatus" class="kv">Checking…</div>
+      <details class="sub" id="modalTokenBox">
+        <summary>Connect a Modal account (token)</summary>
+        <p class="hint">Create a token at <a href="https://modal.com/settings/tokens" target="_blank">modal.com/settings/tokens</a>
+          (New token), then paste both parts. ShopToReel then uses that account for all GPU work, its models and its bill.</p>
+        <div class="row"><label>Token ID<input id="mTokId" placeholder="ak-…"></label><label>Token secret<input id="mTokSec" type="password" placeholder="as-…"></label></div>
+        <div class="actions"><button class="primary" id="mTokSave">Test & save</button><button id="mTokClear">Use this PC's Modal login instead</button><span class="hint" id="mTokMsg"></span></div>
+      </details>
+      <div id="modalBilling" class="billing"></div>
+      <div class="actions"><button id="modalDeploy">Redeploy Modal app</button><button id="modalRefresh">Refresh</button></div>
+      <pre class="log" id="modalLog" hidden></pre>
+    </div>
+
+    <div class="card">
+      <h2>Instagram</h2>
+      <div id="igStatus" class="kv">Checking…</div>
+      <div class="actions" id="igConnectedActions" hidden>
+        <button id="igRefresh">Refresh token</button><button class="danger" id="igDisconnect">Disconnect</button>
+      </div>
+      <details class="sub" id="igSetupBox">
+        <summary>Connect an account</summary>
+        <ol class="steps">
+          <li>Your Instagram must be a <b>Business or Creator</b> account (Instagram app → Settings → Account type).</li>
+          <li>At <a href="https://developers.facebook.com/apps" target="_blank">developers.facebook.com/apps</a>, create an app,
+            add the <b>Instagram</b> product and choose <b>API setup with Instagram login</b>.</li>
+          <li>Add your Instagram account as a tester (App roles → Roles → Instagram testers) and accept the invite in Instagram
+            (Settings → Website permissions → Apps and websites → Tester invites).</li>
+        </ol>
+        <h3>Option A · Log in with Instagram</h3>
+        <p class="hint">Register this redirect URL in the Meta dashboard (<b>API setup with Unified login → Redirect URL</b>,
+          or <b>Instagram business login</b> on older apps):</p>
+        <div class="copy"><code id="igRedirect">…</code><button id="igCopy">Copy</button></div>
+        <p class="hint"><b>Unified login apps</b> (new apps, the dashboard shows a Configuration ID): use the <b>App ID</b> and
+          <b>App secret</b> from App settings → Basic, plus the Configuration ID. <b>Older apps</b>: the Instagram app ID and
+          secret from Instagram business login, and leave Configuration ID empty.</p>
+        <div class="row">
+          <label>App ID<input id="s_ig_app_id"></label>
+          <label>App secret<input id="s_ig_app_secret" type="password"></label>
+          <label>Configuration ID <small>(Unified login)</small><input id="s_ig_config_id"></label>
+        </div>
+        <div class="actions"><button id="igSaveApp">Save</button><a class="btn primary" href="/api/ig/login">Connect with Instagram</a></div>
+        <h3>Option B · Paste a token</h3>
+        <p class="hint">In the same page, <b>Generate access tokens</b> → Add account → Generate token, then paste it here.
+          Both Instagram (IGAA…) and Facebook/Unified login tokens work.</p>
+        <div class="row"><label>Access token<input id="igToken" type="password" placeholder="IGAA…"></label></div>
+        <div class="actions"><button id="igSaveToken">Save token</button></div>
+      </details>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="s_ig_ai_label"> Mark posts as AI-generated (Instagram's “AI info” label)</label>
+        <label>API version<input id="s_ig_api_version" placeholder="v23.0"></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>AI brain</h2>
+      <p class="hint">Analyses your products, plans every post and reel, writes the prompts and checks each image before
+        it is animated. It runs on your own Modal GPU (choose the model on the <a href="#models">Models</a> page).</p>
+      <div class="row">
+        <label>Run the brain on<select id="s_ai_provider"><option value="modal">My Modal GPU (no key needed)</option><option value="gemini">Google Gemini (needs the key below)</option></select></label>
+      </div>
+      <div class="actions"><button id="brainTest">Test the brain</button><span class="hint" id="brainResult"></span></div>
+    </div>
+
+    <div class="card">
+      <h2>Gemini <small>(optional alternative brain, free key)</small></h2>
+      <p class="hint">Only needed if you pick Gemini above. Free key from
+        <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a>. Faster than the Modal
+        brain's first call, but your product photos go to Google.</p>
+      <div class="row">
+        <label>API key<input id="s_gemini_key" type="password"></label>
+        <label>Model<input id="s_gemini_model" placeholder="gemini-flash-latest"></label>
+      </div>
+      <div class="actions"><button id="gemSave">Save</button><button id="gemTest">Test</button><span class="hint" id="gemResult"></span></div>
+    </div>
+
+    <div class="card">
+      <h2>Branding</h2>
+      <div class="row">
+        <label>Pill text<input id="s_brand_pill" placeholder="Daily Finds"></label>
+        <label>Badge letter<input id="s_brand_badge" maxlength="2" placeholder="D"></label>
+        <label>Colour 1<input id="s_brand_color1" type="color" value="#8a1b6a"></label>
+        <label>Colour 2<input id="s_brand_color2" type="color" value="#5b0f4a"></label>
+      </div>
+      <label>Hashtags<input id="s_hashtags" placeholder="#shoppingfinds #budgetfinds …"></label>
+      <p class="hint">Tip: avoid using a shop's real logo in your posts; a letter badge keeps you clear of trademark trouble.</p>
+      <div class="actions"><button id="brandSave">Save</button></div>
+    </div>
+
+    <div class="card">
+      <h2>Browser button</h2>
+      <p class="hint">The “Send to ShopToReel” button and how to use it are on the <a href="#products">Products</a> page.</p>
+    </div>
+  </section>
+</main>
+
+<!-- item viewer -->
+<div class="modal" id="viewer" hidden>
+  <div class="modal-box">
+    <button class="x" id="vClose">✕</button>
+    <div class="v-media" id="vMedia"></div>
+    <div class="v-side" id="vSide"></div>
+  </div>
+</div>
+<!-- product analysis editor -->
+<div class="modal" id="anaBox" hidden>
+  <div class="modal-box small-box">
+    <button class="x" data-close-ana>✕</button>
+    <div id="anaBody"></div>
+  </div>
+</div>
+
+<!-- first-run setup wizard -->
+<div class="wizard" id="wizard" hidden>
+  <div class="wiz-box">
+    <div class="wiz-steps" id="wizSteps"></div>
+    <div class="wiz-body" id="wizBody"></div>
+    <div class="actions wiz-nav"><button id="wizBack">Back</button><span class="grow"></span><button id="wizSkip" class="link-btn">Close</button><button class="primary" id="wizNext">Next</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

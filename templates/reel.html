@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Reel overlays, rendered to transparent PNGs: mode "hook" = big opening line at the top,
+     mode "card" = product name + price card near the bottom (kept above Instagram's caption area). -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Poppins:wght@600;700;800&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; }
+  #r { position: relative; width: 1080px; height: 1920px; font-family: 'Poppins', sans-serif; }
+  .hook { position: absolute; top: 230px; left: 70px; right: 70px; text-align: center; font-family: 'Playfair Display', serif;
+          font-style: italic; font-weight: 700; font-size: 76px; line-height: 1.12; color: #fff;
+          text-shadow: 0 4px 24px rgba(0,0,0,.55), 0 2px 4px rgba(0,0,0,.5); }
+  .card { position: absolute; left: 50%; bottom: 330px; transform: translateX(-50%); width: max-content; max-width: 860px;
+          background: rgba(255, 249, 240, .95); border-radius: 30px; padding: 22px 40px 26px; text-align: center;
+          box-shadow: 0 12px 34px rgba(30, 15, 5, .4); }
+  .card .n { font-weight: 700; font-size: 44px; line-height: 1.15; color: #3b2314; }
+  .card .p { display: inline-block; margin-top: 10px; background: #4a2a14; color: #fff6ea; font-weight: 800; font-size: 58px;
+             border-radius: 20px; padding: 4px 28px; }
+  .card .s { font-weight: 600; font-size: 28px; color: #8a1b6a; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div id="r"></div>
+<script>
+const D = window.DATA, r = document.getElementById("r");
+if (D.mode === "hook") {
+  const h = document.createElement("div"); h.className = "hook"; h.textContent = D.hook; r.appendChild(h);
+} else {
+  const c = document.createElement("div"); c.className = "card";
+  c.innerHTML = `<div class="n"></div><div class="p"></div><div class="s"></div>`;
+  c.querySelector(".n").textContent = D.name;
+  c.querySelector(".p").textContent = D.price;
+  c.querySelector(".s").textContent = D.sub || "";
+  if (!D.price) c.querySelector(".p").style.display = "none";
+  if (!D.sub) c.querySelector(".s").style.display = "none";
+  r.appendChild(c);
+}
+document.fonts.ready.then(() => requestAnimationFrame(() => { window.RENDERED = true; }));
+</script>
+</body>
+</html>
